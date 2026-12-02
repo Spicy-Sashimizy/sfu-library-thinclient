@@ -10,6 +10,6 @@
 20:52:49Z delete index volume
   20:52:49Z index volume: TERMINATING
   20:53:04Z index volume: TERMINATED
-20:53:04Z delete reserved public ip 40.233.101.236
+20:53:04Z delete reserved public ip <serve-ip>
 20:53:04Z delete nsg sfu-serve-locked
 20:53:04Z DONE
