@@ -8,7 +8,7 @@ identifiers (environment variables, module/file names, paths, unit/container nam
 repository, branch and MCP server name) still say `sfu`; each one is listed below
 with the reason and what renaming it would take. The GUI-only rebrand
 before this one: 2026-08-21 (`4c7ec0c`, `8ac7ba1`, recorded in
-`OCI_DEMO_DEPLOYMENT.md`).
+`../deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`).
 
 ## 1. Rollback point
 
@@ -58,7 +58,7 @@ path was renamed, so no env-var fallback or import re-export was needed.
   - HTTP server + web GUI: restart `scripts/serve_http.sh` (or the
     supervisor/systemd unit `sfu-serve`); run `node scripts/build_web.mjs`
     and rotate `?v=duckN` in the four `web/*.html` files.
-  - Broker box (if redeployed): copy `scripts/demo_broker/` back,
+  - Broker box (if redeployed): copy `scripts/archive/demo_broker/` back,
     `sudo systemctl daemon-reload && sudo systemctl restart sfu-broker`.
 
 ## 5. Verification checklist (results 2026-10-10)
@@ -130,5 +130,5 @@ names the datasets behind measured numbers ("120 SFU eval queries",
 | Owner's uncommitted `.devcontainer/*` + `docker-compose.pommel.yml` | Not inspected for branding, not staged | Owner reviews/commits their own edits |
 | `docs/archive/`, `docs/deprecated/`, `.claude/plans/` | Historical prose ("SFU Library", tool names) | Low value; would blur the record |
 | Root README disclaimer | Says the project is not affiliated with Simon Fraser University and that `sfu` identifiers are historical | Kept on purpose — an honest statement for an SFU-affiliated audience |
-| Deployed broker copy | Still serves the pre-rebrand architecture page until redeployed | Redeploy `scripts/demo_broker/` + `daemon-reload` |
+| Deployed broker copy | Still serves the pre-rebrand architecture page until redeployed | Redeploy `scripts/archive/demo_broker/` + `daemon-reload` |
 | Portable installs made before 2026-10-10 | Folder `SFU-Library`, shortcut `SFU Library.lnk` | Rebuild the bundle; old installs keep their names |

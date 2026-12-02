@@ -17,7 +17,7 @@ The state before the session is the restore tag `pre-reorg-2026-10-10`, kept by
 the owner. Every commit in the tables below is self-contained and can be
 reverted alone; `git log --follow --oneline -- <new path>` or the moves table
 says where a file went. The deployed demo broker runs its own copy; nothing
-changes there until it is redeployed (`scripts/demo_broker/README.md`).
+changes there until it is redeployed (`scripts/archive/demo_broker/README.md`).
 
 Verification that nothing working changed: each audit commit records its
 targeted test counts before and after (identical); the full-suite baseline is
@@ -54,7 +54,7 @@ and `benchmark_optimization_results.json` moved from the root to
 | `scripts/CLAUDE.md` | trimmed to agent rules; stale `archive/demo_broker/` bullet dropped (directory no longer exists) | 0df5c75e |
 | `scripts/repo_tools/build_eval_results_index.py` → `data/eval_results/INDEX.md` | generated evidence index: 1,515 tracked files, date, size, citing docs (365 cited) | 451c7b4e |
 | `README.md` (rewritten), `CONTRIBUTING.md`, `CITATION.cff` | human map, house rules in contributor form, citation metadata. **No LICENSE** — owner sign-off still open (`PORTABLE_LICENSING_INVENTORY.md`) | fb0c1554 |
-| `docs/README.md`, `docs/CODE_INVARIANTS_SCRIPTS.md` | drift fixes: module map had `scripts/demo_broker/` and `deploy/` as "closed 2026-09-25" although the index's own subdirectory table recorded the 2026-10-06 reopening; demo_broker invariants heading said DORMANT | 0e697e2f |
+| `docs/README.md`, `docs/CODE_INVARIANTS_SCRIPTS.md` | drift fixes: module map had `scripts/archive/demo_broker/` and `deploy/` as "closed 2026-09-25" although the index's own subdirectory table recorded the 2026-10-06 reopening; demo_broker invariants heading said DORMANT | 0e697e2f |
 
 ## 3. Dead-code audit (line by line, product code only)
 
@@ -75,7 +75,7 @@ scope by policy. Agents did not commit; the coordinator committed per module.
 | glue: `opensearch_retriever`, `reranker`, `speculation`, `speculative_rerank`, `result_cache`, `embedding`, `lambdamart_features`, `config`, `cache`, `analytics`, `engagement`, `serve_query_log`, `logging_setup`, `model_registry`, `hf_load_lock` (C) | 3,871 | 11 lines: 3 imports, local `total`, `_stop` attr, `QueryLogger.stats()` | 4 env-parsed unused `ServerConfig` fields (constructor contract), `ev` lambda parameters, `show_progress_bar` kwarg, test-only helpers | 484 → 484 | 3d23278e |
 | thin-client serving: `retriever`, `sharded_seismic_backend`, `seismic_backend`, `sections`, `ordinals`, `livedocs`, `oa_overlay`, `__init__` (D) | 3,937 | 7 lines: unused pathlib import, local `pos`, never-read `_shard_paths`, `sections.base_section()`. A 5th removal (`_backend_proto` + its eager import) was REVERTED: load-bearing for a test module stub | `search_rrf*`, `_leg_*_for_log` (tools.py), `ShardedSeismicBackend`+`__new__` (seismic_federated re-export), `_floor_mlocked`/`search_with_timing`/`degraded_shards`/`fault_status` (harnesses, docs), `write_stamp`/`pack_header` (spike writers) | 187 → 187 | 61715fa8 |
 | thin-client build: `abstracts`, `builder`, `delta_layer`, `dense_cache`, `dense_delta_merge`, `doc_encoder`, `packer` (E) | 2,830 | 4 lines: `abstracts._is_cyrillic` (orphaned by v3 per-script compression) | `SectionBuilder`/`slice_checkpoint`/`build_dense_leg` (build_thinclient_index.py), `build_flat_sidecar`/`build_ordinal_locator` (build_flat_blocks.py), every `DeltaLayer` method (retriever._delta), `encode_batch` (delta_ingest/encode.py), ORT setters | 297 → 297 | 515cb5b2 |
-| `scripts/demo_broker/` (F) | ~5,000 | 2 lines: two unused `import time` | all 13 app.py functions (FastAPI decorators), Session fields, `capture_output` kwarg | 110 → 110 | 9a81b3c3 |
+| `scripts/archive/demo_broker/` (F) | ~5,000 | 2 lines: two unused `import time` | all 13 app.py functions (FastAPI decorators), Session fields, `capture_output` kwarg | 110 → 110 | 9a81b3c3 |
 | `spike/delta_ingest/` (G) | ~4,000 | 15 lines: `ENCODE_FIELDS`, `DocRecord.meta_row`, `IngestLedger.buffer_signature` | serialised fields, `decode_content`, `mark_fold_ready`, `ExactSparseBuffer`, `probe_deleted` (documented) | 241 → 241 | f3e158ae |
 
 Post-audit docstring/comment fixes on closed files: 58b9c260.
@@ -84,7 +84,7 @@ Post-audit docstring/comment fixes on closed files: 58b9c260.
 
 - Retire `retry.retry_with_backoff` (no production user; `test_retry` pins the one-failure rule EXTERNAL_API_CONTRACT cites). — *Settled 2026-10-11 by the codebase triage: removed; the rule is pinned by the OpenAlex/S2 client breaker tests.*
 - Remove the four unread `ServerConfig` fields — changes environment parsing. — *Settled 2026-10-11 by the codebase triage: removed, together with five more inert fields and six unread feature keys (see CODE_INVARIANTS.md §ServerConfig).*
-- `scripts/demo_broker/config.py` `DEMO_BEARER_TOKEN` is parsed but unused; `README.md:199` still says it is required on `/mcp`. `app.py` is missing a `Response` import used only in annotations (ruff F821, harmless).
+- `scripts/archive/demo_broker/config.py` `DEMO_BEARER_TOKEN` is parsed but unused; `README.md:199` still says it is required on `/mcp`. `app.py` is missing a `Response` import used only in annotations (ruff F821, harmless).
 - `spike/delta_ingest`: `ExactSparseBuffer` and `probe_deleted` have no callers but are named in docstrings/design docs; `02_DESIGN.md:21` says buffers freeze on `flush_bytes` but nothing enforces it; `routing.py` cites a non-existent `test_foldin_gates.py` (real file: `test_foldin_routing.py`). — *2026-10-11 (codebase triage): `ExactSparseBuffer` and `probe_deleted` removed.*
 - Duplicated code worth a deliberate refactor (not dead): the year/OA/type filter builder (×3 in tools.py/http), `_handle_search_academic` versus `search_academic_structured`, `_proxy` versus `_proxy_web` in the broker, `_int_env` helpers, query normalisers (`casefold` versus `lower` — must NOT be unified silently).
 - `sharded_seismic_backend`: `_floor_prefaulted` / `_floor_mlocked_bytes` are write-only (5 lines; kept as mlock bookkeeping beside `_floor_mlocked`, which a harness reads). `degraded_shards` / `fault_status` docstrings and `seismic_sequential_serving/01_ARCHITECTURE.md:108` say they feed `/health`, but nothing in `src/` calls them. — *2026-10-11 (codebase triage): the two write-only attributes and `fault_status` were removed; `degraded_shards` stays.*

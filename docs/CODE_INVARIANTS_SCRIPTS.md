@@ -46,9 +46,11 @@ section so it is grep-reachable from docs.
   `post-commit` (public-branch generator, host-specific) is never touched.
   `.claude/.preflight_stamp.json` is gitignored.
 
-## scripts/demo_broker/ (the OCI demo broker — REOPENED 2026-10-06)
+## scripts/archive/demo_broker/ (the OCI demo broker — CLOSED DEAD 2026-12-02)
 
-> **2026-10-10:** the broker is live again since 2026-10-06 (`docs/infrastructure/OCI_DEMO_DEPLOYMENT.md`, `DEMO_PAYG_PLAN.md`); the invariants below are its current contract. The 2026-09-25 note is kept as history. Known doc gap (audit 2026-10-10): `scripts/demo_broker/README.md` still says `DEMO_BEARER_TOKEN` is required on `/mcp`, but `/mcp` now checks per-session tokens and `Config.bearer_token` is read from the environment and unused.
+> **2026-12-02:** the OCI tenancy was dismantled (owner decision) and the broker moved from `scripts/demo_broker/` to `scripts/archive/demo_broker/`. Nothing below is a live contract; it is the record of the broker as last deployed (2026-10-06 code, broker box terminated 2026-12-02).
+
+> **2026-10-10 (record):** the broker was live again from 2026-10-06 (`docs/deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`, `docs/deprecated/oci_demo/DEMO_PAYG_PLAN.md`); the invariants below were its contract. The 2026-09-25 note is kept as history. Known doc gap (audit 2026-10-10): `scripts/archive/demo_broker/README.md` still says `DEMO_BEARER_TOKEN` is required on `/mcp`, but `/mcp` now checks per-session tokens and `Config.bearer_token` is read from the environment and unused.
 
 > **STATUS 2026-09-25: CLOUD ACCESS ENDED.** The OCI E5 host and all DO
 > droplets are gone; the broker, `watchdog.py` and the `DEMO_PIN_RUNNING`
@@ -139,7 +141,7 @@ section so it is grep-reachable from docs.
 
 ## scripts/archive/demo_dependability/ (WI harnesses; bars also in docs/deprecated/oci_demo/DEMO_DEPENDABILITY.md)
 
-> **2026-10-11:** `build_demo_payload_manifest.py` and `seed_oci_volume.sh` moved to `scripts/demo_broker/` — they are the live upload procedure of the reopened OCI track (`infrastructure/OCI_DEMO_DEPLOYMENT.md`) and `scripts/tests/test_demo_payload_manifest.py` imports the first. Their invariants below still apply.
+> **2026-10-11:** `build_demo_payload_manifest.py` and `seed_oci_volume.sh` moved to `scripts/archive/demo_broker/` — they were the upload procedure of the OCI track reopened 2026-10-06 (CLOSED DEAD 2026-12-02) (`deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`) and `scripts/tests/test_demo_payload_manifest.py` imports the first. Their invariants below still apply.
 
 - **update_demo.sh (WI-13)**: STAGING ONLY (127.0.0.1, port 8197 — never
   the 8159/8180 demo ports), no served-default flip.
@@ -511,7 +513,7 @@ section so it is grep-reachable from docs.
 ## scripts/archive/deploy_opensearch_era/
 
 Moved 2026-10-11 from `deploy/` (CLOSED SUPERSEDED; record only, see its
-README); `ntfy/` moved to `scripts/demo_broker/ntfy/` the same day.
+README); `ntfy/` moved to `scripts/archive/demo_broker/ntfy/` the same day.
 `truenas_monitor/` and `do_offload/` below are local directories
 (gitignored), not in the repository.
 
@@ -547,7 +549,7 @@ README); `ntfy/` moved to `scripts/demo_broker/ntfy/` the same day.
   load once (the per-connect cold start made stdio appear to hang);
   bound to 127.0.0.1 — remote access is layered via reverse proxy, never
   by widening the bind.
-- **ntfy** (`scripts/demo_broker/ntfy/`, live): `NTFY_BEHIND_PROXY=true` trusts X-Forwarded-* from NPM;
+- **ntfy** (`scripts/archive/demo_broker/ntfy/`, live): `NTFY_BEHIND_PROXY=true` trusts X-Forwarded-* from NPM;
   deny-all + token is what makes public exposure safe; host port from the
   30200–30299 range convention.
 - **do_offload** (encode-only offload; plan doc in `docs/deprecated/`):
@@ -716,7 +718,7 @@ mirrored here:
 
 ## Names that look dead but are live — dead-code audit 2026-10-10
 
-- `scripts/demo_broker/app.py`: `_startup`, `_shutdown`, `app_static`,
+- `scripts/archive/demo_broker/app.py`: `_startup`, `_shutdown`, `app_static`,
   `api_proxy`, `mcp_root`, `mcp_sub`, `admin_*`, `arch_search`,
   `architecture`, `landing`, `html_404` have no Python callers — FastAPI
   decorators register them. `tenants.Session` fields are positional

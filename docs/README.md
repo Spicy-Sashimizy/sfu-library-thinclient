@@ -76,7 +76,7 @@ ledger (dates, verdicts, open items). This table only says what the track is.
 
 | Directory | Track | State (date) |
 |---|---|---|
-| `infrastructure/` | running, reaching and deploying the system: public OCI demo (reopened 2026-10-06), portable and handout bundles, index write protection, access runbooks, GUI specifications, repository ledgers | ACTIVE; see `infrastructure/README.md` |
+| `infrastructure/` | running, reaching and deploying the system: portable and handout bundles, index write protection, access runbooks, GUI specifications, repository ledgers | ACTIVE; see `infrastructure/README.md` |
 | `seismic_150m_testbed/` | SEISMIC at 150M: gates, mmap serving, forward-data compression, E5/E8 reorder (served default), docs 17–18 spikes | ACTIVE; served engine since 2026-07-06 |
 | `delta_ingest/` | source-agnostic trickle updates over the immutable base (L0 buffer → immutable delta generations → compaction → fold-in); code `spike/delta_ingest/` + `source/lib/thinclient/delta_layer.py`, gate `SFU_DELTA_ROOT` default OFF | IMPLEMENTED; serving gate NOT eligible as of 2026-10-09 (M4 growth, F3/F8 fold-in bars FAIL); full ledger in `delta_ingest/README.md`; catch-up cost/time **ESTIMATE ONLY** (nothing run) in `delta_ingest/14_CATCHUP_ESTIMATE_2026-10-29.md` |
 | `rust_core/` | which serve-path modules can move into the seismic fork crate (pyo3 face for the server, CLI face for Windows/Android handouts); pre-registered bars, golden fixtures | opened 2026-10-11, DESIGN ONLY, nothing ported or measured |
@@ -133,10 +133,14 @@ Parked by decision or by a missing prerequisite — not closed, not pending.
 
 Dead. Never pending, never dispatched, never quoted as current without saying so.
 
-> **2026-10-06 — REOPENED:** `OCI_DEMO_DEPLOYMENT.md`, `DEMO_PAYG_PLAN.md` and `scripts/demo_broker/` left this table (owner moved the tenancy to Pay As You Go; serve instance rebuilt, click-wake and one-hour stop measured). The other three demo docs below stay closed on their own grounds.
+> **2026-12-02 — CLOSED AGAIN:** the owner had the OCI tenancy dismantled to stop the fees; `OCI_DEMO_DEPLOYMENT.md`, `DEMO_PAYG_PLAN.md` and the broker code are back in this table (rows below), now for good.
+>
+> **2026-10-06 — REOPENED (record, reversed 2026-12-02):** `OCI_DEMO_DEPLOYMENT.md`, `DEMO_PAYG_PLAN.md` and `scripts/demo_broker/` left this table (owner moved the tenancy to Pay As You Go; serve instance rebuilt, click-wake and one-hour stop measured). The other three demo docs below stay closed on their own grounds.
 
 | Path | Closed | What replaced it | Now lives in |
 |---|---|---|---|
+| `infrastructure/OCI_DEMO_DEPLOYMENT.md`, `infrastructure/DEMO_PAYG_PLAN.md` | DEAD 2026-12-02 | nothing — owner had the Pay As You Go tenancy dismantled (every instance and volume deleted over the API, log in `data/eval_results/oci_teardown_20261202/`); serving is local-WSL2-only | `deprecated/oci_demo/` |
+| `scripts/demo_broker/` (broker, watchdog, rebuild trigger, `ntfy/` relay configuration) | DEAD 2026-12-02 | nothing — no instance left to wake, stop or watch; `source/tests/test_tools_unit.py` and `scripts/tests/test_demo_payload_manifest.py` still read two of its files as tests, no serving path imports it | `scripts/archive/demo_broker/` |
 | `infrastructure/OCI_FREE_TIER_RESIDENT_DEMO.md` | DEAD 2026-09-25 | nothing — the Always-Free A1 allotment and the E5 x86 box are gone | `deprecated/oci_demo/` |
 | slack-space posting-list format for in-place updates (PMA / Büttcher–Clarke gaps; entry in `delta_ingest/02_DESIGN.md` §4 item 10, no doc of its own) | DEAD 2026-09-29 | nothing — updates go to delta generations + livedocs masks; weeks of Rust, ~1.5–2× space *est.*, E5 Fix #5A measured padding dilutes page sharing | `delta_ingest/04_IMMUTABILITY_RESEARCH.md` conclusion 5(b) (research record) |
 | `infrastructure/HYBRID_DEMO_DEPLOYMENT.md` | DEAD 2026-09-25 | superseded 2026-08 by the OCI E5 plan, which is itself dead | `deprecated/oci_demo/` |
@@ -151,7 +155,7 @@ Dead. Never pending, never dispatched, never quoted as current without saying so
 | `spike/archive/smallmachine_levers/` (moved from `spike/smallmachine_levers/` 2026-09-25) | DEAD 2026-09-25 | nothing — bars S1–S5 derive from the gone OCI 14.8 GB floor and the 34 GB S4 control exceeds the 31 GB host; the one re-hostable question is re-posed at 11/12 GB in `PREREGISTRATION_WSL2_REHOST.md` (DRAFT) | `spike/archive/smallmachine_levers/` |
 | `spike/archive/mmap_bmp/` | MEASURED 2026-06-26 | SEISMIC; kept as evidence for `archive/sparse_engine_project/` | `spike/archive/mmap_bmp/` |
 | `spike/archive/n2_mphf/` (moved from `spike/n2_mphf/` 2026-10-11) | MEASURED 2026-09-27 | MPHF viability for ordinal addressing: verdict FAIL (its README; doc 18 §7 N2); ordinals stay array-addressed | `spike/archive/n2_mphf/` |
-| `deploy/` (OpenSearch-era droplet + TrueNAS deploy tooling, `requirements.prod.txt`) | SUPERSEDED 2026-10-11 | `scripts/demo_broker/` (OCI demo, reopened 2026-10-06) and `scripts/serve_http.sh` locally; `deploy/ntfy/` moved to `scripts/demo_broker/ntfy/` (live relay) | `scripts/archive/deploy_opensearch_era/` |
+| `deploy/` (OpenSearch-era droplet + TrueNAS deploy tooling, `requirements.prod.txt`) | SUPERSEDED 2026-10-11 | `scripts/serve_http.sh` locally (the OCI demo broker that also replaced it is itself DEAD 2026-12-02, `scripts/archive/demo_broker/`, which holds the former `deploy/ntfy/`) | `scripts/archive/deploy_opensearch_era/` |
 | `scripts/demo_dependability/` | DEAD 2026-09-25 | nothing — the deployment it gated is gone; the in-container harness still runs locally | `scripts/archive/demo_dependability/` |
 | `archive/inplace_update/05..07_INPLACE_*` + `spike/archive/inplace_update/` (+ `patches/seismic_upstream_inplace_v3*.patch`) + `scripts/archive/inplace_update/eval_inplace_*.py` (in-place bit-update spike: custom format-v3 encoder/decoder, Rust bit updater, +tail) | MEASURED 2026-09-30 | nothing in-place — updates stay with delta generations (`delta_ingest/`); the frozen GO rule read NO-GO on S0-1 (long-list dead-slot coverage 0.019 versus 0.80: a quarter updates 27 % of a shard and adds 15 % new docs while deletions free 6 %); v3 decoder exact (B1 460/460), A2 apply 2.6× the device bytes of one delta generation while placing 0 docs, A2b heap exhausted after 1.06 batches; fork `main` reset to 2c4d863 on 2026-09-30; the spike commits a3173d1..328bf51 live on fork branch `inplace-v3` (c7b4b54 on `b1-guard`); the installed `.so` (built 2026-08-10) never contained them; do not merge `inplace-v3` into `main` (owner decision 2026-09-30: the +1.3 % B1 per-query cost is not acceptable on the serving path) | `archive/inplace_update/` (docs), `spike/archive/inplace_update/` (code, specification, findings, patches), `scripts/archive/inplace_update/` (harnesses); fork branches `inplace-v3` and `b1-guard` in `spike/seismic_upstream` |
 
@@ -186,11 +190,11 @@ Modules and script families:
 | `scripts/gui_testbed/` | `infrastructure/GUI_INTERACTION_TESTBED_PLAN.md` |
 | `scripts/portable_socsci/` | `infrastructure/PORTABLE_SOCSCI_WINDOWS_BUNDLE.md` |
 | `scripts/portable_linux/` | `infrastructure/PORTABLE_LINUX_BUNDLE.md` |
-| `scripts/demo_broker/` (+ `ntfy/`, the live NAS notification relay) | `infrastructure/OCI_DEMO_DEPLOYMENT.md` + `DEMO_PAYG_PLAN.md` — REOPENED 2026-10-06 |
+| `scripts/archive/demo_broker/` (+ `ntfy/`, the NAS notification relay configuration) | `deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md` + `DEMO_PAYG_PLAN.md` — CLOSED DEAD 2026-12-02, see the Closed tracks table |
 | `scripts/repo_tools/` | `infrastructure/SCRIPT_HYGIENE_POLICY.md` (checker, symbol inventory, preflight gate, tracked hooks) + `infrastructure/REPO_REORG_2026-10-10.md` (`build_eval_results_index.py`) |
 | `web/` | `THIN_CLIENT_SWAP.md` §Web GUI + `infrastructure/GUI_BAREBONES_PROGRESS_SPEC.md` / `GUI_INTERACTION_TESTBED_PLAN.md` (`infrastructure/GUI_REFERENCE.md` is historical UI research, nothing of it built) |
 | `scripts/archive/demo_dependability/` | `deprecated/oci_demo/` — CLOSED DEAD 2026-09-25, see the Closed tracks table |
-| `scripts/archive/deploy_opensearch_era/` (was `deploy/` until 2026-10-11) | its README + `deprecated/`; the current deployment is the OCI demo, `scripts/demo_broker/` |
+| `scripts/archive/deploy_opensearch_era/` (was `deploy/` until 2026-10-11) | its README + `deprecated/`; there is no cloud deployment since 2026-12-02, serving is `scripts/serve_http.sh` locally |
 | `scripts/archive/opensearch_era/`, `scripts/archive/qdrant_uint8_sparse/`, `scripts/archive/bmp_era/`, `scripts/archive/smallmachine_levers/` | `infrastructure/SCRIPT_TRIAGE_2026-10-11.md` (moved there 2026-10-11; each directory's banner names its closed track) |
 
 ## 10. Conventions

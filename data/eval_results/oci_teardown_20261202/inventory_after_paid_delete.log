@@ -1,0 +1,37 @@
+live flag: True region: ca-toronto-1
+region subscriptions: [('ca-toronto-1', 'READY')]
+ADs: ['UdzD:CA-TORONTO-1-AD-1']
+
+=== compartment root …3legv6yq ===
+instances: 1
+    {'displayName': 'sfu-demo-broker', 'lifecycleState': 'RUNNING', 'shape': 'VM.Standard.E2.1.Micro', 'timeCreated': '2026-08-20T18:53:03.353Z'} id …rvrdcj6a
+bootVolumes: 1
+    {'displayName': 'sfu-demo-broker (Boot Volume)', 'lifecycleState': 'AVAILABLE', 'sizeInGBs': 47, 'vpusPerGB': 10} id …hyo5grhq
+volumes: 0
+volumeBackups: 0
+bootVolumeBackups: 0
+volumeGroups: 0
+volumeAttachments: 0
+bootVolumeAttachments: 1
+    {'displayName': 'Remote boot attachment for instance', 'lifecycleState': 'ATTACHED', 'instanceId': '…rvrdcj6a', 'bootVolumeId': '…hyo5grhq'} id …rvrdcj6a
+reservedPublicIps: 1
+    {'displayName': 'sfu-broker-public-ip', 'ipAddress': '129.153.58.182', 'lifecycleState': 'ASSIGNED', 'assignedEntityId': '…ft2gd5ca'} id …ina6egxq
+vcns: 1
+    {'displayName': 'vcn-20260820-0003', 'lifecycleState': 'AVAILABLE', 'cidrBlock': '10.0.0.0/16'} id …jrnxmhga
+subnets: 1
+    {'displayName': 'subnet-20260820-0002', 'lifecycleState': 'AVAILABLE', 'cidrBlock': '10.0.0.0/24'} id …l7na3g3q
+nsgs: 1
+    {'displayName': 'sfu-broker-public', 'lifecycleState': 'AVAILABLE'} id …6fewegoq
+internetGateways: 1
+    {'displayName': 'Internet Gateway vcn-20260820-0003', 'lifecycleState': 'AVAILABLE'} id …hksikxea
+natGateways: 0
+serviceGateways: 0
+routeTables: 1
+    {'displayName': 'Default Route Table for vcn-20260820-0003', 'lifecycleState': 'AVAILABLE'} id …aqlnmija
+securityLists: 1
+    {'displayName': 'Default Security List for vcn-20260820-0003', 'lifecycleState': 'AVAILABLE'} id …4wxqzyga
+customImages: 0
+
+object storage namespace: ok
+buckets in root: []
+budgets: [('sfu-demo-spend-watch', 40.0, 2.120289013149, 0)]

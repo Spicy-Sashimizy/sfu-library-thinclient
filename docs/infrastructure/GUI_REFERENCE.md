@@ -10,7 +10,7 @@
 > jsdom-verified) — documented in `docs/THIN_CLIENT_SWAP.md` §Web GUI,
 > `GUI_BAREBONES_PROGRESS_SPEC.md`, and `GUI_INTERACTION_TESTBED_PLAN.md`;
 > served publicly via the Duck Library broker
-> (`docs/infrastructure/OCI_DEMO_DEPLOYMENT.md`) — **no longer: as of 2026-09-25 the operator has no
+> (`docs/deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`) — **no longer: as of 2026-09-25 the operator has no
 > cloud instances, the OCI host is gone, and the broker is dormant; the suite is
 > served locally only.** Kept for the UI-pattern survey and reference
 > links only.

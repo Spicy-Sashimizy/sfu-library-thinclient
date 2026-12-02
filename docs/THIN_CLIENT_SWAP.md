@@ -20,11 +20,16 @@ Code-level constraints and env-gate semantics referenced throughout live in
 
 ## What runs here now
 
-> **2026-10-06:** everything below describes the local WSL2 serving path. The owner reopened the public
+> **2026-12-02:** the public OCI demo is gone. The owner had the tenancy dismantled to stop the fees (serve
+> instance, both volumes and the broker instance deleted over the API; log in
+> `data/eval_results/oci_teardown_20261202/`). The only serving host is this WSL2 machine. Docs:
+> `docs/deprecated/oci_demo/`, CLOSED DEAD 2026-12-02. The 2026-10-06 note below is kept as the record.
+>
+> **2026-10-06 (record, reversed 2026-12-02):** everything below describes the local WSL2 serving path. The owner reopened the public
 > OCI demo the same day: the tenancy is Pay As You Go and the E5.Flex 8 OCPU/64 GB serve instance was
 > rebuilt from its preserved disks (serving since 19:47 UTC; scale-to-zero, wakes only on an invite
 > click, 60 min idle stop, 55 h/month cap). Statements further down that the OCI host is "gone for
-> good" predate this; state and measured numbers in `scripts/demo_broker/README.md`
+> good" predate this; state and measured numbers in `scripts/archive/demo_broker/README.md`
 > §"2026-10-06 revival" (the demo docs are still under `docs/deprecated/oci_demo/` pending the first
 > measured click-wake).
 
@@ -718,9 +723,9 @@ preferences/history and break the verify harnesses for no visible gain; see
 `docs/infrastructure/REBRAND_DUCK_LIBRARY_2026-10-10.md`.
 **2026-09-25:** the cloud host is gone — the operator has no cloud instances,
 the OCI demo box and every DigitalOcean droplet are gone for good, so the Duck
-Library broker (`scripts/demo_broker/`, incl. its watchdog timer/ntfy alerting
+Library broker (`scripts/archive/demo_broker/`, incl. its watchdog timer/ntfy alerting
 and the `DEMO_PIN_RUNNING` gate) is dormant and the suite is served locally
-only; see `docs/infrastructure/OCI_DEMO_DEPLOYMENT.md`.
+only; see `docs/deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`.
 
 **Stack:** vendored React 18.3.1 + ReactDOM + Babel-standalone (`web/vendor/`,
 no CDN). Since 2026-07-18 `scripts/build_web.mjs` pre-compiles JSX
@@ -827,7 +832,7 @@ and engagement"):**
 results client-side (PAGE_SIZE 10, cumulative fetch, server clamps
 `limit` ≤ 50; IntersectionObserver + button fallback) because the federated
 path ignores `page` — contract + rationale recorded in
-`docs/infrastructure/OCI_DEMO_DEPLOYMENT.md` §"GUI result paging". jsdom
+`docs/deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md` §"GUI result paging". jsdom
 suite now 42 checks.
 **2026-09-25:** the contract still governs the local GUI, but the OCI demo it
 was written for is gone — cloud access ended, that doc is history-only.

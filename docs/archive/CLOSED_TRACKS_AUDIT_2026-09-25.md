@@ -8,7 +8,7 @@
 **Status:** CLOSED MEASURED 2026-09-25
 
 Every `.md` under `docs/` outside `archive/`/`deprecated/` as of the audit, every
-folder under `spike/`, and `scripts/demo_broker/` + `scripts/demo_dependability/`,
+folder under `spike/`, and `scripts/archive/demo_broker/` + `scripts/demo_dependability/`,
 classified `ACTIVE` / `DEFERRED` / `CLOSED(kind, date)` with one line of evidence.
 Paths are the **pre-sweep** paths; the "moved to" column records where the sweep
 put them (Phase 2 of the same session).
@@ -37,9 +37,9 @@ was already closed before the sweep.
 
 | Path (pre-sweep) | Class | Evidence | Moved to |
 |---|---|---|---|
-| `docs/infrastructure/OCI_DEMO_DEPLOYMENT.md` | CLOSED DEAD 2026-09-25 | own banner "STATUS 2026-09-25: CLOUD ACCESS ENDED … gone and will not return" | `docs/deprecated/oci_demo/` |
+| `docs/deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md` | CLOSED DEAD 2026-09-25 | own banner "STATUS 2026-09-25: CLOUD ACCESS ENDED … gone and will not return" | `docs/deprecated/oci_demo/` |
 | `docs/infrastructure/OCI_FREE_TIER_RESIDENT_DEMO.md` | CLOSED DEAD 2026-09-25 | own banner: "Every item here is **CLOSED-UNRUNNABLE**, not pending" | `docs/deprecated/oci_demo/` |
-| `docs/infrastructure/DEMO_PAYG_PLAN.md` | CLOSED DEAD 2026-09-25 | own banner: "Every open item in this doc is **CLOSED-UNRUNNABLE** … no host left" | `docs/deprecated/oci_demo/` |
+| `docs/deprecated/oci_demo/DEMO_PAYG_PLAN.md` | CLOSED DEAD 2026-09-25 | own banner: "Every open item in this doc is **CLOSED-UNRUNNABLE** … no host left" | `docs/deprecated/oci_demo/` |
 | `docs/infrastructure/HYBRID_DEMO_DEPLOYMENT.md` | CLOSED DEAD 2026-09-25 | own banner: DO droplets + the E5 host that superseded this plan are both gone | `docs/deprecated/oci_demo/` |
 | `docs/infrastructure/DEMO_DEPENDABILITY.md` | CLOSED DEAD 2026-09-25 | own banner: cloud tier CLOSED-UNRUNNABLE; broker dormant | `docs/deprecated/oci_demo/` |
 | `docs/bmp_decommission_plan/` (6 docs) | CLOSED SUPERSEDED 2026-07-06 | its `README.md`: "Historical track … Superseded in spirit by the later SEISMIC promotion"; `DO_SIZING.md` SKU tables CLOSED-UNRUNNABLE 2026-09-25 | `docs/archive/bmp_decommission_plan/` |
@@ -47,7 +47,7 @@ was already closed before the sweep.
 | `docs/qdrant_vs_lucene_assessment/` (10 docs) | CLOSED SUPERSEDED 2026-07-06 | its `README.md` status note 2026-09-01: "predates the SEISMIC promotion — since 2026-07-06 the served SPLADE backend is SEISMIC" | `docs/archive/qdrant_vs_lucene_assessment/` |
 | `docs/sparse_engine_project/` (11 docs) | CLOSED MEASURED 2026-06-26 | its `README.md`: "KILLED → RE-OPENED → **MEASURED & STOPPED (2026-06-26)**"; verdict STOP in `07_INTEGRATION_PLAN.md` §8 | `docs/archive/sparse_engine_project/` |
 | `spike/smallmachine_levers/` | CLOSED DEAD 2026-09-25 | `PREREGISTRATION.md`: "**CLOSED-UNRUNNABLE 2026-09-25 — this pre-registration can never be frozen**"; bars S1–S5 derive from the gone OCI 14.8 GB floor | `spike/archive/smallmachine_levers/` |
-| `scripts/demo_broker/` | CLOSED DEAD 2026-09-25 | `docs/README.md` module map: "**DORMANT 2026-09-25: cloud access ended, no instance to start/stop/pin/reap**"; no live serving path imports it | `scripts/demo_broker/` |
+| `scripts/archive/demo_broker/` | CLOSED DEAD 2026-09-25 | `docs/README.md` module map: "**DORMANT 2026-09-25: cloud access ended, no instance to start/stop/pin/reap**"; no live serving path imports it | `scripts/archive/demo_broker/` |
 | `scripts/demo_dependability/` | CLOSED DEAD 2026-09-25 | `DEMO_DEPENDABILITY.md` banner: cloud tier dead, broker dormant; only importer is `scripts/tests/test_demo_payload_manifest.py` (kept running, repointed) | `scripts/archive/demo_dependability/` |
 | `docs/seismic_150m_testbed/12_EXECUTION_ROADMAP.md` | CLOSED SUPERSEDED 2026-09-25 | Q1-Q11 all decided; `docs/README.md`'s Active tables are the only index of open work. Its four STILL-OPEN items (Q10, H5, absolute nDCG for the dv leg, E3) were re-homed into `docs/README.md` §"Still open — Active backlog" first | `docs/archive/seismic_150m_testbed/` |
 | `docs/archive/MASTER_TODO.md` | CLOSED SUPERSEDED 2026-09-25 | already in `archive/` but unbannered and still reads "Last updated: 2026-06-05" like a live tracker | banner added in place |

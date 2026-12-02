@@ -37,7 +37,7 @@ exercised only removed code; the scripts half re-run per file at every group),
 |---|---|---|
 | 0 | 21d4da55 | tooling: `triage_audit.py` generalized (any ledger directory, symbol rows), `dead_code_guard.py`, policy §7 |
 | 1 | 021cbce1 | DEAD symbols in `src/` (7 defs + inert fields, parameters, keys); `preflight.py run --accept-removals` and `symbol_inventory.py diff --accept` — the only sanctioned way a protected symbol leaves |
-| 2 | 69ddb269 | DEAD files deleted (14); `deploy/` + `requirements.prod.txt` archived to `scripts/archive/deploy_opensearch_era/`, `deploy/ntfy` → `scripts/demo_broker/ntfy`, `spike/n2_mphf` → `spike/archive/`, E8 plan → `plans/done/` |
+| 2 | 69ddb269 | DEAD files deleted (14); `deploy/` + `requirements.prod.txt` archived to `scripts/archive/deploy_opensearch_era/`, `deploy/ntfy` → `scripts/archive/demo_broker/ntfy`, `spike/n2_mphf` → `spike/archive/`, E8 plan → `plans/done/` |
 | 3 | 300e4104 | web dead code removed and bundles rebuilt (`?v=duck8`); CLOSED banners on 16 archived spike files + patches README |
 | 4 | dc9efb9f | TEST-ONLY product code removed with its tests (149 symbols) |
 | 5 | 61590ad8 | GATED-ORPHAN: OpenAlex→OpenSearch push (default-ON, posting to a nonexistent `localhost:9200` on every non-federated search), `SFU_SEARCH_BACKEND=opensearch`, `OpenSearchRetriever` → archive, LambdaMART tier, `SFU_SEISMIC_INDEX` branch |
@@ -78,7 +78,7 @@ docstring mention, a built bundle or a dated snapshot; each was settled by hand.
   2026-10-10 reorg §4): removed; no caller, no test, live twin in `delta_layer`.
 - `SFU_SEISMIC_INDEX` single-index branch: removed (persona index absent; the
   G6 harness builds `SeismicBackend` itself).
-- `deploy/ntfy/` went to `scripts/demo_broker/ntfy/` (its only consumer) so
+- `deploy/ntfy/` went to `scripts/archive/demo_broker/ntfy/` (its only consumer) so
   `deploy/` could disappear entirely.
 - `deploy/demo_droplet/` deleted rather than archived (never run; its targets,
   DigitalOcean and Qdrant, are gone; recoverable from the tag).

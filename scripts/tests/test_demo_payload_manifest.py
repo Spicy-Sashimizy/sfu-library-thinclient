@@ -1,4 +1,4 @@
-"""Tests for scripts/demo_broker/build_demo_payload_manifest.py.
+"""Tests for scripts/archive/demo_broker/build_demo_payload_manifest.py.
 
 Covers the two things that would silently break the OCI Phase-1 seed:
   1. the INCLUDE/EXCLUDE rules (a stale rule ships 44 GB of packed/ tarballs, or
@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "scripts" / "demo_broker"))
+sys.path.insert(0, str(REPO / "scripts" / "archive" / "demo_broker"))
 
 import build_demo_payload_manifest as bpm  # noqa: E402
 

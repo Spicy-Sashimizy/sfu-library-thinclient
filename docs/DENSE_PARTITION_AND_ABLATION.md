@@ -23,7 +23,7 @@ Two questions, answered separately:
 
 Related: `DENSE_WARMCACHE_RESEARCH.md` (the warm cache's design),
 `THIN_CLIENT_SWAP.md` (architecture, engine table, storage table),
-`infrastructure/OCI_DEMO_DEPLOYMENT.md` §2 + `infrastructure/PORTABLE_STACK_MANIFEST.md`
+`deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md` §2 + `infrastructure/PORTABLE_STACK_MANIFEST.md`
 (the payload tables this partition feeds).
 
 ---

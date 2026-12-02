@@ -32,21 +32,18 @@ the ledgers are the dated record of every repository-wide change.
 | `INDEX_WRITE_PROTECTION.md` | **2026-09-30**: what protects the irreplaceable `data/seismic_150m/` — verified state, incidents to date (none touched an original), code guards and baseline checks, partial chmod, and the operator steps for OS-level enforcement (read-only bind mount, host ACL, backup + SHA-256 manifest) |
 | `HEADLESS_GLM_DRIVE_RUNBOOK.md` | launch and monitor an autonomous GLM 5.2/CCR drive session (R2/R3-proven recipe, 2026-07-16) |
 
-## Public demo (Oracle Cloud) — reopened 2026-10-06
+## Public demo (Oracle Cloud) — closed 2026-12-02
 
-The owner moved the tenancy to Pay As You Go on 2026-10-06; the E5 serve
-instance was rebuilt from its preserved disks. Live policy: wake only on an
-invite click, stop 60 minutes after the wake, 55 hours/month runtime cap
-(CAD 40). Measured rebuild/wake/stop numbers: `scripts/demo_broker/README.md`
-§"2026-10-06 revival". Between 2026-09-25 (cloud access ended, every cloud
-host gone) and 2026-10-06 the demo was off the air and these two docs were
-closed; their 2026-09-25 closure text is kept inside them as the record.
+There is no public demo and no cloud host. The owner had the OCI tenancy dismantled on 2026-12-02 to stop
+the fees: the E5 serve instance, its boot volume, the 200 GB index volume and the broker instance were
+deleted over the API (log: `data/eval_results/oci_teardown_20261202/`). History: live 2026-08-20, closed
+2026-09-25, reopened on Pay As You Go 2026-10-06, closed for good 2026-12-02. The docs and the broker code
+(`scripts/archive/demo_broker/`) are kept as a record.
 
 | Doc | What it is |
 |---|---|
-| `OCI_DEMO_DEPLOYMENT.md` | the canonical public-demo deployment: free-tier always-on broker + scale-to-zero full-150M compute on Oracle Cloud; payload measured 126.33 GB (`docs/STORAGE_BUDGET_150M.md`); cost model with the billed-line-verified cold-visit cost (USD 0.129 = CAD 0.185, 2026-09-01). Code `scripts/demo_broker/` |
-| `DEMO_PAYG_PLAN.md` | the post-trial plan, option A executed 2026-10-06: Pay As You Go + scale-to-zero (measured idle floor CAD 0.359/day, hot CAD 0.482/hr), TrueNAS cold store, Always-Free A1/ARM parked |
-| `../deprecated/oci_demo/` | the three demo docs that stay closed (`OCI_FREE_TIER_RESIDENT_DEMO.md`, `HYBRID_DEMO_DEPLOYMENT.md`, `DEMO_DEPENDABILITY.md` — the last one's in-container harness and measured numbers still stand as a local record). CLOSED DEAD 2026-09-25, `docs/README.md` §8 |
+| `../deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`, `../deprecated/oci_demo/DEMO_PAYG_PLAN.md` | the deployment record and the post-trial plan of the dismantled demo. CLOSED DEAD 2026-12-02, `docs/README.md` §8 |
+| `../deprecated/oci_demo/` | the three demo docs closed earlier (`OCI_FREE_TIER_RESIDENT_DEMO.md`, `HYBRID_DEMO_DEPLOYMENT.md`, `DEMO_DEPENDABILITY.md` — the last one's in-container harness and measured numbers still stand as a local record). CLOSED DEAD 2026-09-25, `docs/README.md` §8 |
 
 ## Portable and handout builds
 

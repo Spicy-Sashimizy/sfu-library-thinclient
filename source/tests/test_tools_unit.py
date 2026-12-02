@@ -531,7 +531,7 @@ class TestDemoBrokerBlocksZotero:
     def test_every_zotero_tool_blocked_by_default(self):
         import re
         from pathlib import Path
-        cfg = (Path(__file__).resolve().parents[2] / "scripts/demo_broker/config.py").read_text()
+        cfg = (Path(__file__).resolve().parents[2] / "scripts/archive/demo_broker/config.py").read_text()
         default = re.search(r'"DEMO_BLOCKED_TOOLS",\s*"([^"]+)"', cfg).group(1)
         blocked = set(default.split(","))
         zotero_tools = {t.name for t in TOOL_DEFINITIONS if "zotero" in t.name}

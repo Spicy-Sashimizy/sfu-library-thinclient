@@ -1,0 +1,15 @@
+20:51:33Z terminate serve instance (boot volume not preserved)
+  20:51:33Z instance: TERMINATING
+  20:51:48Z instance: TERMINATING
+  20:52:03Z instance: TERMINATING
+  20:52:18Z instance: TERMINATING
+  20:52:33Z instance: TERMINATED
+20:52:33Z boot volume after terminate: TERMINATING
+  20:52:34Z boot volume: TERMINATING
+  20:52:49Z boot volume: TERMINATED
+20:52:49Z delete index volume
+  20:52:49Z index volume: TERMINATING
+  20:53:04Z index volume: TERMINATED
+20:53:04Z delete reserved public ip 40.233.101.236
+20:53:04Z delete nsg sfu-serve-locked
+20:53:04Z DONE

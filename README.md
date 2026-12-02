@@ -30,7 +30,7 @@ Please note that an LLM populates everything in tables and beyond the initial RE
 | Directory | What | README |
 |---|---|---|
 | `source/` | serving code: HTTP + stdio MCP entry points, `lib/` (clients, rerank, cache), `lib/thinclient/` (retriever, SEISMIC backends, builders), `tests/` | `source/README.md`, `source/lib/README.md` |
-| `scripts/` | operator entry points at the root (build, stage, serve, parity, GUI build/verify); families: `seismic_testbed/`, `experiments/`, `tests/`, `demo_broker/`, `gui_testbed/`, `portable_*`, `repo_tools/`, `archive/` | `scripts/README.md` |
+| `scripts/` | operator entry points at the root (build, stage, serve, parity, GUI build/verify); families: `seismic_testbed/`, `experiments/`, `tests/`, `gui_testbed/`, `portable_*`, `repo_tools/`, `archive/` | `scripts/README.md` |
 | `docs/` | every subsystem, decision record and measurement campaign; `archive/` (closed research) and `deprecated/` (obsolete infra) are not current | `docs/README.md` |
 | `web/` | the search-suite GUI: vendored React, precompiled JSX, no build server | `web/README.md` |
 | `spike/` | vendored engine forks (SEISMIC, vectorium, toolkit) and spike code; `delta_ingest/` is active; `archive/` is closed | `spike/README.md` |

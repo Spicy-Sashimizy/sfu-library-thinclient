@@ -123,7 +123,7 @@ Details and provenance: `CODE_INVARIANTS.md`, `CODE_INVARIANTS_SCRIPTS.md`,
 > (tenancy on Pay As You Go and the serve instance rebuilt 2026-10-06 19:45 UTC). Values set
 > on the live broker 2026-10-06: `DEMO_BUSINESS_DAYS=` (empty ⇒ no hot window, wake only on an invite
 > click), `DEMO_IDLE_MINUTES=60`, `DEMO_MAX_SESSION_MINUTES=60`, `DEMO_PIN_RUNNING=0`, `DEMO_MAX_RUNTIME_HOURS_PER_DAY=10`,
-> `DEMO_MAX_RUNTIME_HOURS_PER_MONTH=55`. See `infrastructure/DEMO_PAYG_PLAN.md` (dated note).
+> `DEMO_MAX_RUNTIME_HOURS_PER_MONTH=55`. See `deprecated/oci_demo/DEMO_PAYG_PLAN.md` (dated note). **2026-12-02:** the broker these `DEMO_*` gates configured is gone with the OCI tenancy (CLOSED DEAD); the gates have no running reader.
 
 | Gate | Default | Meaning |
 |---|---|---|

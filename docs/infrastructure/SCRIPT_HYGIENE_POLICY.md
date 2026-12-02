@@ -25,7 +25,7 @@ removed.
 |---|---|
 | repository root | no code files (`.py .sh .mjs .js .ps1 .bat .rs .ipynb`) |
 | `scripts/` root | only the operator entry points listed in `scripts/README.md` (the allowlist in `check_script_placement.py` mirrors that table; change both in one commit) |
-| `scripts/<family>/` | family must be one of: `archive data demo_broker experiments gui_testbed portable_linux portable_socsci repo_tools reproduce seismic_testbed tests`. A new family = a README row + the allowlist, same commit |
+| `scripts/<family>/` | family must be one of: `archive data experiments gui_testbed portable_linux portable_socsci repo_tools reproduce seismic_testbed tests`. A new family = a README row + the allowlist, same commit |
 | `source/` | root holds only the two servers; code goes in `source/lib/` (or `source/lib/thinclient/`), tests in `source/tests/` |
 | `spike/` | code lives in `spike/<track>/`; the root keeps README, CLAUDE.md, patches |
 | `scripts/archive/`, `spike/archive/` | anything added there carries a `CLOSED`/`SUPERSEDED` banner in its first 20 lines (closed-tracks policy) |

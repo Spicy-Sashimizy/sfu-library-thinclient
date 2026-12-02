@@ -1,4 +1,4 @@
-"""> **CLOSED SUPERSEDED 2026-10-11** — OpenSearch-era droplet+TrueNAS deploy tooling; current deployment is scripts/demo_broker/ (OCI demo) and scripts/serve_http.sh locally
+"""> **CLOSED SUPERSEDED 2026-10-11** — OpenSearch-era droplet+TrueNAS deploy tooling; current deployment is scripts/archive/demo_broker/ (OCI demo) and scripts/serve_http.sh locally
 
 Production health check for Duck Library MCP on TrueNAS.
 

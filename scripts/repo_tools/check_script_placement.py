@@ -44,7 +44,7 @@ SCRIPTS_ROOT_ALLOW = {
     "e2e_sweep.mjs",
 }
 SCRIPTS_FAMILIES = {
-    "archive", "data", "demo_broker", "experiments", "gui_testbed",
+    "archive", "data", "experiments", "gui_testbed",
     "portable_linux", "portable_socsci", "repo_tools", "reproduce",
     "seismic_testbed", "tests",
 }

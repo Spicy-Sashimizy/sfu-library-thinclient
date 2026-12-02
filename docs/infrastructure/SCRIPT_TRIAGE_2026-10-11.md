@@ -61,7 +61,7 @@ without a banner, 0 duplicates.
 | `scripts/experiments/{benchmark_topic_export, eval_splade_finetune_subset, prune_topk_experiment, benchmark_splade_optimizations}.py` | `scripts/archive/opensearch_era/` (+ README) | first three import the removed OpenSearch client; fourth is an encoder-throughput benchmark with no tracked result; no live doc cites any | root depth in all four (they had computed the wrong root since 2026-10-10) |
 | `scripts/seismic_testbed/sml_host_orchestrator.sh` | `scripts/archive/smallmachine_levers/` | track CLOSED DEAD 2026-09-25 | usage path |
 | `scripts/eval_parity_section_waves.py` | `scripts/archive/bmp_era/` | BMP shard-wave recorder; BMP artifacts deleted 2026-06-25, SEISMIC promoted 2026-07-06; its numbers stay cited | 9 files (`BENCHMARK_METHODOLOGY`, `STORAGE_BUDGET_150M`, `THIN_CLIENT_SWAP`, two `bmp_decommission_plan` docs, `eval_thinclient_parity.py` strings, `build_presentation_metrics.py` strings); removed from the root allowlist + README table |
-| `scripts/archive/demo_dependability/{build_demo_payload_manifest.py, seed_oci_volume.sh}` | `scripts/demo_broker/` | live upload procedure of the OCI track reopened 2026-10-06; a live test imports the first. **Overrides** the demo_broker/tests ledger's proposal to archive that test instead | test docstring + `sys.path`; `OCI_DEMO_DEPLOYMENT.md`; `CODE_INVARIANTS_SCRIPTS.md` note; `seed_demo_volume.sh` comments; `seed_oci_volume.sh` `BUILDER` path + `../..`; `Lifecycle: tool` added |
+| `scripts/archive/demo_dependability/{build_demo_payload_manifest.py, seed_oci_volume.sh}` | `scripts/archive/demo_broker/` | live upload procedure of the OCI track reopened 2026-10-06; a live test imports the first. **Overrides** the demo_broker/tests ledger's proposal to archive that test instead | test docstring + `sys.path`; `../deprecated/oci_demo/OCI_DEMO_DEPLOYMENT.md`; `CODE_INVARIANTS_SCRIPTS.md` note; `seed_demo_volume.sh` comments; `seed_oci_volume.sh` `BUILDER` path + `../..`; `Lifecycle: tool` added |
 
 Left where they are on purpose: `scripts/data/demo_payload_manifest.json` (dated
 2026-08-19 snapshot; its paths are as they were that day) and the `eval_script`
@@ -102,3 +102,15 @@ strings inside `data/eval_results/*.json` (records of past runs).
 - `scripts/tests/` was not re-run as a whole here (3 GB RSS guard on
   `test_delta_*` in one process, `REPO_REORG_2026-10-10.md` §5); the files the
   triage touched were run individually.
+
+## Addendum 2026-12-02 — `scripts/demo_broker/` archived (OCI demo CLOSED DEAD)
+
+Not part of the 2026-10-11 wave. The owner had the OCI tenancy dismantled on
+2026-12-02, so the whole family moved with `git mv`, basenames kept:
+`scripts/demo_broker/` → `scripts/archive/demo_broker/` (34 tracked files;
+restore tag `pre-oci-demo-closure-2026-12-02`). The preflight inventory lists
+its 104 symbols as evidence-family removals; every one is this move, none was
+deleted. Paths in the rows above that read `scripts/archive/demo_broker/` were
+`scripts/demo_broker/` when the wave ran. `demo_broker` left the family
+allowlist (`scripts/repo_tools/check_script_placement.py`,
+`SCRIPT_HYGIENE_POLICY.md`) in the same commit.

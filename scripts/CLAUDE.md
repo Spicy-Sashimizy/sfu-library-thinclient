@@ -10,8 +10,8 @@
   nothing names, that produced no recorded result and cannot run is clutter;
   it is deleted only through the triage ledger (hash recorded) and the
   preflight gate (`docs/infrastructure/SCRIPT_HYGIENE_POLICY.md` §5).
-- `demo_broker/` is DEPLOYED (reopened 2026-10-06; the running copy is on the
-  broker box). Edits here change nothing until redeployed.
+- `archive/demo_broker/` is CLOSED DEAD 2026-12-02 (the OCI tenancy was
+  dismantled; nothing is deployed anywhere). Two test files still read from it.
 - `seismic_testbed/` is active research; `tests/` is the pytest suite half
   that lives here (`pytest.ini` at the root runs both halves).
 - Moving or renaming any file: `git mv`, then repoint every citing doc in the
